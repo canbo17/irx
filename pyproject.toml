@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "irx"            # internal codename; product name lives in irx/_branding.py
+license = "LicenseRef-Proprietary"   # all rights reserved, see LICENSE
+authors = [{ name = "Ali Can Bakir" }]
+classifiers = ["Private :: Do Not Upload"]
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "IR image exploitation: synthetic IR scenes, small-target detection, segmentation and truth-based scoring (native Python)."
+# local runtime deps come from environment.yml (conda-forge; `pip install -e . --no-deps`).
+# Listed here for the Vercel Python function, which installs from pyproject.toml.
+dependencies = ["numpy>=2.0", "scipy>=1.13", "pillow>=10", "fastapi>=0.110"]
+
+[project.optional-dependencies]
+sam = ["onnxruntime>=1.20"]  # SAM segmentation, local / desktop only
+
+[project.scripts]
+irx = "irx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["irx*"]
+
+[tool.setuptools.package-data]
+irx = ["ui/static/**/*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["irx/vendor"]  # copied from psfest, linted there
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "RUF"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+# Release-build environment of irExploitTool (project-local, not used to run the app).
+# = the runtime environment (../environment.yml, conda env "irx") + build tools.
+#
+# Create (exact versions of the runtime env, then the build tools):
+#   conda create -p envs/irx-build --clone irx
+#   conda install -p envs/irx-build -c conda-forge nuitka ordered-set zstandard
+# Re-create exactly on another machine of the same platform:
+#   conda create -p envs/irx-build --file envs/irx-build.lock.txt
+name: irx-build
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # everything in ../environment.yml, plus:
+  - nuitka            # compiles the irx package to a native program (no source shipped)
+  - ordered-set       # Nuitka: faster compilation
+  - zstandard         # Nuitka: compressed data

@@ -1,0 +1,5 @@
+# Vercel Python function (production web version, no SAM). Local development uses the conda env (environment.yml).
+numpy>=2.0
+scipy>=1.13
+pillow>=10
+fastapi>=0.110
