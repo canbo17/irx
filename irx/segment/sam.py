@@ -63,8 +63,10 @@ def models_ok() -> bool:
 
 
 def status() -> dict[str, Any]:
-    return {"runtime": runtime_ok(), "models": models_ok(), "downloading": _state["downloading"],
-            "error": _state["error"], "size_mb": SIZE_MB, "model": "MobileSAM (ONNX)", "folder": str(model_dir())}
+    rt = runtime_ok()
+    return {"runtime": rt, "models": rt and models_ok(), "downloading": _state["downloading"],
+            "error": _state["error"], "size_mb": SIZE_MB, "model": "MobileSAM (ONNX)",
+            "folder": str(model_dir()) if rt else ""}  # no server paths on the web
 
 
 def available() -> bool:
