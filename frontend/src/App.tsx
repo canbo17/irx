@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Ali Can Bakir. All rights reserved. Proprietary; see LICENSE.
 import { Aperture, BookOpen, Filter, Gauge, Home, Image as ImageIcon, Pause, Play, Puzzle, ScanSearch } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { api, type Config, type Info, type Result } from "./api";
 import BrandName from "./components/BrandName";
 import ImageView, { FIT, type Disp, type View } from "./components/ImageView";
@@ -212,6 +213,7 @@ export default function App() {
           </main>
         </div>
       )}
+      <Analytics />
     </div>
   );
 }
