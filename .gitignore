@@ -19,3 +19,7 @@ build/
 .impeccable/cache/
 references/*.pdf
 envs/irx-build/
+
+# private working notes (local only)
+CLAUDE.md
+skills.md

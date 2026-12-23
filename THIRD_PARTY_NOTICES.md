@@ -5,7 +5,7 @@ It relies on the following third-party works, each under its own terms.
 
 ## Methods (implemented natively; no third-party code copied)
 
-Full list with DOIs: `skills.md` Section 10 and the Guide's "References and credits". Main sources:
+Full list with DOIs: the Guide's "References and credits". Main sources:
 Kim, Sun, Kim (2014) doi:10.1155/2014/140930 (CC BY); Otsu (1979); Kittler & Illingworth (1986);
 Rohling (1983); Deshpande et al. (1999); Bai & Zhou (2010); Chen et al. (2014); Silverman et al. (1998);
 Lloyd (1982); Dempster, Laird & Rubin (1977); Richardson (1972) / Lucy (1974).
